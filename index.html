@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Utsav 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <h2 class="logo">Utsav 2027</h2>
+    <div class="links">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('events')">Events</button>
+      <button onclick="showPage('schedule')">Schedule</button>
+      <button onclick="showPage('register')">Register</button>
+      <button onclick="showPage('gallery')">Gallery</button>
+      <button onclick="showPage('contact')">Contact</button>
+    </div>
+  </nav>
+
+  <section id="home" class="page">
+    <div class="hero">
+      <h1>Utsav 2027</h1>
+      <p>Our annual college fest, 18 to 20 February 2027</p>
+      <button class="btn" onclick="showPage('events')">Explore events</button>
+    </div>
+    <div class="box">
+      <h2>Announcements</h2>
+      <p>Registrations are now open!</p>
+      <p>Please carry your college ID card.</p>
+      <p>Team events allow up to 4 members.</p>
+    </div>
+  </section>
+
+  <section id="events" class="page">
+    <h2>Our Events</h2>
+    <div class="filters">
+      <button class="btn" onclick="filterEvents('all')">All</button>
+      <button class="btn" onclick="filterEvents('cultural')">Cultural</button>
+      <button class="btn" onclick="filterEvents('technical')">Technical</button>
+      <button class="btn" onclick="filterEvents('arts')">Arts</button>
+    </div>
+    <div class="grid">
+      <div class="card cultural">
+        <h3>Battle of Bands</h3>
+        <p>Day 1, 6:00 PM, Main Ground</p>
+        <button onclick="registerFor('Battle of Bands')">Register</button>
+      </div>
+      <div class="card technical">
+        <h3>Code Sprint</h3>
+        <p>Day 1, 10:00 AM, Computer Lab 2</p>
+        <button onclick="registerFor('Code Sprint')">Register</button>
+      </div>
+      <div class="card cultural">
+        <h3>Dance Face-off</h3>
+        <p>Day 2, 4:00 PM, Auditorium</p>
+        <button onclick="registerFor('Dance Face-off')">Register</button>
+      </div>
+      <div class="card technical">
+        <h3>Robo Race</h3>
+        <p>Day 2, 11:00 AM, Workshop Yard</p>
+        <button onclick="registerFor('Robo Race')">Register</button>
+      </div>
+      <div class="card arts">
+        <h3>Short Film Screening</h3>
+        <p>Day 3, 2:00 PM, Seminar Hall</p>
+        <button onclick="registerFor('Short Film Screening')">Register</button>
+      </div>
+      <div class="card arts">
+        <h3>Canvas Jam</h3>
+        <p>Day 3, 11:00 AM, Art Block</p>
+        <button onclick="registerFor('Canvas Jam')">Register</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule" class="page">
+    <h2>Schedule</h2>
+    <h3>Day 1 (18 February)</h3>
+    <table>
+      <tr><th>Time</th><th>Event</th><th>Venue</th></tr>
+      <tr><td>10:00 AM</td><td>Code Sprint</td><td>Computer Lab 2</td></tr>
+      <tr><td>6:00 PM</td><td>Battle of Bands</td><td>Main Ground</td></tr>
+    </table>
+    <h3>Day 2 (19 February)</h3>
+    <table>
+      <tr><th>Time</th><th>Event</th><th>Venue</th></tr>
+      <tr><td>11:00 AM</td><td>Robo Race</td><td>Workshop Yard</td></tr>
+      <tr><td>4:00 PM</td><td>Dance Face-off</td><td>Auditorium</td></tr>
+    </table>
+    <h3>Day 3 (20 February)</h3>
+    <table>
+      <tr><th>Time</th><th>Event</th><th>Venue</th></tr>
+      <tr><td>11:00 AM</td><td>Canvas Jam</td><td>Art Block</td></tr>
+      <tr><td>2:00 PM</td><td>Short Film Screening</td><td>Seminar Hall</td></tr>
+    </table>
+  </section>
+
+  <section id="register" class="page">
+    <h2>Register Here</h2>
+    <form id="regForm" class="box">
+      <input type="text" id="name" placeholder="Your name" required>
+      <input type="email" id="email" placeholder="Your email" required>
+      <input type="tel" id="phone" placeholder="10 digit phone number" pattern="[0-9]{10}" required>
+      <select id="event" required>
+        <option value="">Select an event</option>
+        <option>Battle of Bands</option>
+        <option>Code Sprint</option>
+        <option>Dance Face-off</option>
+        <option>Robo Race</option>
+        <option>Short Film Screening</option>
+        <option>Canvas Jam</option>
+      </select>
+      <button type="submit" class="btn">Submit</button>
+      <p id="message"></p>
+    </form>
+    <h3>My Registrations</h3>
+    <ul id="list"></ul>
+  </section>
+
+  <section id="gallery" class="page">
+    <h2>Gallery</h2>
+    <div class="grid">
+      <div class="photo">Opening Night</div>
+      <div class="photo">Dance Battle</div>
+      <div class="photo">Hackathon</div>
+      <div class="photo">Art Wall</div>
+      <div class="photo">Band Night</div>
+      <div class="photo">Prize Day</div>
+    </div>
+  </section>
+
+  <section id="contact" class="page">
+    <h2>Contact Us</h2>
+    <p>Student Activity Centre <br>Email: utsav@example.com</p>
+    <form id="contactForm" class="box">
+      <input type="text" placeholder="Your name" required>
+      <input type="email" placeholder="Your email" required>
+      <textarea rows="4" placeholder="Your message" required></textarea>
+      <button type="submit" class="btn">Send</button>
+      <p id="contactMessage"></p>
+    </form>
+  </section>
+
+  <footer>Utsav 2027 | College Fest</footer>
+  <script src="script.js"></script>
+</body>
+</html>
